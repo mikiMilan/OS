@@ -19,7 +19,12 @@ public class Process {
         this.id = id;
         this.name = name;
         this.burstTime = burstTime;
+        this.remainingTime = burstTime;
         this.code = code;
+    }
+
+    public int getId(){
+        return this.id;
     }
 
     public ProcessState getState() {
@@ -52,5 +57,10 @@ public class Process {
 
     public void setCode(String code) {
         this.code = code;
+    }
+
+    @Override
+    public String toString() {
+        return  "Proces: " + id + ", name: " + name + ", remaining time: " + remainingTime;
     }
 }

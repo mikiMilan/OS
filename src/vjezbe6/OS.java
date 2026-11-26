@@ -8,7 +8,7 @@ public class OS {
     private String cmd;
     private ProcessMenager pm = new ProcessMenager();
     private CPU cpu = new CPU(pm);
-    private boolean waiting;
+    static volatile boolean waiting;
 
     OS(){
 
@@ -28,8 +28,8 @@ public class OS {
                     power = false;
                     break;
                 case "ps":
-                    pm.addProcess(new Process(1, "ps"));
                     waiting = true;
+                    pm.addProcess(new Process(1, "ps", 500, ""));
                     break;
                 default:
                     break;
